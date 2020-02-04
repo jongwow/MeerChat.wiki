@@ -12,7 +12,7 @@ Chatting Shell with Golang
 Shell CUI 구현하기. shell 명령어 되면서 상단/우측/좌측/하단/ 임의의 그림이 보이게
 - <del>다다음모임때 코드 리뷰해서 통합하기</del>
 
-## [모임](https://github.com/jjwow73/MeerChat/wiki/%EB%AA%A8%EC%9E%84)
+## [모임](https://github.com/jjwow73/MeerChat/wiki/Meeting)
 - 1차) 1월 13일 월요일 저녁 6시 하나스퀘어
 - 2차) 1월 21일 화요일 저녁 6시 고려대학교
 - 3차) 2월 3일 월요일 저녁 6시 고려대학교

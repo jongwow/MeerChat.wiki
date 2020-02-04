@@ -1,2 +1,3 @@
  * [Home](https://github.com/jjwow73/MeerChat/wiki/Home)
- * [모임](https://github.com/jjwow73/MeerChat/wiki/%EB%AA%A8%EC%9E%84)
+ * [모임](https://github.com/jjwow73/MeerChat/wiki/Meeting)
+  * [모임1차](https://github.com/jjwow73/MeerChat/wiki/Meeting_1)

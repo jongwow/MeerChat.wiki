@@ -9,7 +9,7 @@
 채팅 기능 마무리. 리팩토링하여 코드 깔끔하게 함.
 
 ### 장용현
-gocui(고추아님)를 이용해서 CUI를 GUI처럼 구현. 
+gocui(고큐이ㅎ)를 이용해서 CUI를 GUI처럼 구현. 
 
 ### 박종우
 채팅 기능 구현. Server-Client 구조를 이용. Room 기능도 만들었으나 ErrorHandling이 부족.

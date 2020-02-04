@@ -27,7 +27,12 @@ gocui(고추아님)를 이용해서 CUI를 GUI처럼 구현.
 그나마 구현 가능성과 난이도가 적당히 있는 3번으로 결정.
 
 ### 프로젝트 설명
-
+![프로젝트 flow 이미지 ](https://user-images.githubusercontent.com/19660024/73715905-d71e4200-4758-11ea-92f4-47564b29bb56.png)
+- client 단에서는 2가지 프로그램 구동.
+    - cobra를 통해 chatting 프로그램에 명령어를 전달하는 프로그램 _(구현 필요)_
+    - server와 통신하는 chatting 프로그램 _(거의 구현완료)_
+- server 단에선 1가지 프로그램 구동.
+    - client의 chatting 프로그램과 통신하는 프로그램 _(거의 구현완료)_
 
 ## 과제
 1. 각자 cobra를 공부하기.

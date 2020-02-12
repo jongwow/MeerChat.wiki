@@ -19,3 +19,9 @@ Shell CUI 구현하기. shell 명령어 되면서 상단/우측/좌측/하단/ �
 - 4차) 2월 10일 월요일 오전 10시 고려대학교
 - 5차) 2월 17일 월요일 오전 10시 고려대학교
 
+----
+### 회의 진행 시 작성해야할 것
+1. 새 페이지( Meeting_N) 추가하기
+2. [HOME](https://github.com/jjwow73/MeerChat/wiki/Meeting) 에서 Meeting_N 링크 추가하기
+3. [모임](https://github.com/jjwow73/MeerChat/wiki/Meeting) 에서 Meeting_N 링크 추가하기
+4. [사이드바](https://github.com/jjwow73/MeerChat/wiki/_Sidebar/_edit) 에서 Meeting_N 링크 추가하기

@@ -1,6 +1,6 @@
 cd ~/jjwow73/MeerChat (대충 MeerChat 폴더로 이동하라는 의미)  
 sudo docker build -t meerserver .  (도커파일을 토대로 도커 컨테이너 이미지 생성)  
-sudo docker run -it -p 8080:8080 --rm --name meerserver meerserver  </br>
+sudo docker run -it -p 8080:8080 --rm --name meerserver meerserver    
 -it : 컨테이너 안에서 터미널을 사용하기 위한 옵션  
 -p : 호스트의 8080포트로 들어오는 패킷을 도커 컨테이너의 8080포트로 포워딩하라는 옵션  
 --rm : 프로세스가 종료되면 컨테이너를 종료하라는 옵션  

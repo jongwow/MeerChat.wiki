@@ -6,5 +6,8 @@
    * [모임4차](https://github.com/jjwow73/MeerChat/wiki/Meeting_4)
    * [모임5차](https://github.com/jjwow73/MeerChat/wiki/Meeting_5)
    * [모임7차](https://github.com/jjwow73/MeerChat/wiki/Meeting_7)
+   * [모임8차](https://github.com/jjwow73/MeerChat/wiki/Meeting_8)
+   * [모임8(2)차](https://github.com/jjwow73/MeerChat/wiki/Meeting_8_2)
+   * [모임9차](https://github.com/jjwow73/MeerChat/wiki/Meeting_9)
  * 메뉴얼
    * [도커실행](https://github.com/jjwow73/MeerChat/wiki/docker-%EC%82%AC%EC%9A%A9%EB%B2%95)

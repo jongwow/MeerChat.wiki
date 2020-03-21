@@ -154,7 +154,6 @@ func Flush() error {
 
 바로 이 부분이다! 백 버퍼에서 `cell_offset` 위치에 있는 cell을 읽어온다. 이 때 `cell_offset`은 매 루프마다 x의 변화량만큼 늘어난다. 다음으로 `x`는 매 loop마다 `runewidth.RuneWidth(back.Ch)` 만큼 늘어난다는 것을 알았다. 그렇다면 영어와 한글의 rune 길이는 어떻게 될까?
 
-먼저 우리는 메세지를 보낼 때 `SetCell()` 함수에서의 `x`의 값을 출력해보았다. 여기서 `x`가 각 rune별로 1씩 증가한다는 사실을 알 수 있었다. 다음은 백 버퍼에서 프런트 버퍼로 옮겨지는 부분을 확인했다.
 ```go
 fmt.Println(runewidth.RuneWidth('a'))	// 영어의 rune width: 1
 fmt.Println(runewidth.RuneWidth('가'))	// 한글의 rune width: 2

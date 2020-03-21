@@ -69,22 +69,22 @@ fmt.Println([]byte(string(a)))  // [234 176 128]
 fmt.Printf("%d", a)             // 44032
 ```
 다시 원래 코드로 돌아와서, 파라미터로 넘어온 "hi, 안녕하세요"는 ['h', 'i', ',', '안', '녕', '하', '세', '요']로 나눠져서 `ch` 변수에 담기게 된다. 그리고 각각은 `v.parseInput(ch)` 를 통하여 `cells` 로 바뀐다. `cells` 는 rune type의 문자 하나와 색깔에 대한 정보를 담고 있는 구조체이다. 이를 `v.lines` 에 담는다. 이제 컨트롤러로부터 메세지가 올때마다 View의 `View.lines` 에 `cells` 구조체로 정보가 담긴다는 것을 알았다. 이제 `View.lines` 를 사용하는 곳을 찾기 위해 MainLoop를 살펴보자. 컨트롤러에서 호출하는 MainLoop로부터 `View.lines` 가 사용되는 곳까지 꼬리물기 형태로 찾아 내려가봤다.
-<pre>```go
+```go
 // gui.go
-func (g *Gui) <b>MainLoop()</b> error {
+func (g *Gui) MainLoop() error {
     select {
         case ev := <-g.tbEvents:
             ...
         }
-        if err := g.<b>flush</b>(); err != nil {
+        if err := g.flush(); err != nil {
             return err
         }
 }
 
-func (g *Gui) <b>flush()</b> error {
+func (g *Gui) flush() error {
     ...
     for _, v := range g.views {
-        if err := g.<b>draw</b>(v); err != nil {
+        if err := g.draw(v); err != nil {
             return err
         }
     }
@@ -92,33 +92,33 @@ func (g *Gui) <b>flush()</b> error {
     termbox.Flush()
 }
 
-func (g *Gui) <b>draw</b>(v *View) error {
+func (g *Gui) draw(v *View) error {
     ...
-    if err := v.<b>draw</b>(); err != nil {
+    if err := v.draw(); err != nil {
         return err
     }
     ...
 }
 
 // view.go
-func (v *View) <b>draw</b>() error {
+func (v *View) draw() error {
     ...
-    for i, <b>vline</b> := range v.viewLines {
-        for j, c := range <b>vline</b>.line {
-            if err := v.<b>setRune</b>(x, y, c.chr, fgColor, bgColor); err != nil {
+    for i, vline := range v.viewLines {
+        for j, c := range vline.line {
+            if err := v.setRune(x, y, c.chr, fgColor, bgColor); err != nil {
                 return err
             }
     ...
 }
 
-func (v *View) <b>setRune</b>(x, y int, ch rune, fgColor, bgColor Attribute) error {
+func (v *View) setRune(x, y int, ch rune, fgColor, bgColor Attribute) error {
     ...
-    termbox.<b>SetCell</b>(v.x0+x+1, v.y0+y+1, ch,
+    termbox.SetCell(v.x0+x+1, v.y0+y+1, ch,
         termbox.Attribute(fgColor), termbox.Attribute(bgColor))
 
     return nil
 }
-```</pre>
+```
 
 메인 루프로부터 최종적으로 `setRune` 함수가 불리는 것을 알 수 있다. 길고 긴 꼬리물기를 지나서 go-cui에서 cui를 위해 만들어진 다른 패키지 `termbox` ([링크](https://github.com/nsf/termbox-go))를 호출하는 것을 알 수 있다.  `setRune` 함수 내부에서 rune type인 `ch` 을 출력해보면 "안", "녕", "하", "세", "요" 모두 문제없이 출력되었기 때문에 우리는 termbox 패키지에서 문제가 있을 것이라고 확신했다. 또, 링크에서 알 수 있듯이 termbox는 더이상 유지보수 되지 않고 있다. 이쯤에서 우리가 원인을 찾아도 고칠 수 있을까하는 생각이 들었지만, 일단 원인을 찾는데 집중하기로 했다.
 ```go
@@ -135,22 +135,22 @@ func SetCell(x, y int, ch rune, fg, bg Attribute) {
 ```
 
 back, front buffer? 이게 뭔가 했는데, 종우가 [더블 버퍼링](https://huiyu.tistory.com/entry/%EC%BB%B4%ED%93%A8%ED%84%B0-%EA%B7%B8%EB%9E%98%ED%94%BD%EC%8A%A4-%EC%9D%B4%EB%A1%A0-%EC%A0%95%EB%A6%AC-%EB%8D%94%EB%B8%94%EB%B2%84%ED%8D%BC%EB%A7%81Double-Buffering)에 대해 간단히 설명해줬다. 간단히 말해서 더블 버퍼링은 화면 깜빡임 현상을 없애기 위해, 백 버퍼에서 미리 보여줄 내용을 다 계산해놓고 한번에 프론트 버퍼로 옮겨서 보여주는 기법이다. `SetCell()` 함수는 백 버퍼에 보여줄 내용을 저장하는 기능을 하는 함수인 것이다. 여기서는 각 문자(`ch`)들이 정상적으로 출력되었기 때문에, 백 버퍼의 내용을 프런트 버퍼로 옮길 때 문제가 발생할 것이라고 추론할 수 있었다. 
-<pre>```go
+```go
 // termbox.go
 // back buffer의 내용을 front buffer로 옮기는(정확히는 동기화시키는) 함수
 func Flush() error {
     ...
     for x := 0; x < front_buffer.width; {
-        <b>cell_offset := line_offset + x</b>
+        cell_offset := line_offset + x
         back := &back_buffer.cells[cell_offset]
         
-        <b>w := runewidth.RuneWidth(back.Ch) //back.Ch는 rune</b>
+        w := runewidth.RuneWidth(back.Ch) //back.Ch는 rune
         ...
-        <b>x += w</b>
+        x += w
     }
     ...
 }
-```</pre>
+```
 
 바로 이 부분이다! 백 버퍼에서 `cell_offset` 위치에 있는 cell을 읽어온다. 이 때 `cell_offset`은 매 루프마다 x의 변화량만큼 늘어난다. 다음으로 `x`는 매 loop마다 `runewidth.RuneWidth(back.Ch)` 만큼 늘어난다는 것을 알았다. 그렇다면 영어와 한글의 rune 길이는 어떻게 될까?
 
